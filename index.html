@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIM+ Premium Wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --navy:#132837; --lime:#DDFD51; --ink:#1B2730; --muted:#5E6B75; --line:#C9D0D5;
+  --wire:#E7EAEC; --wire2:#D5DADE; --paper:#FFFFFF; --ground:#F4F5F6;
+  --note:#FFF3B0; --noteline:#E2C744; --prem:#F4FBD6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,Arial,Helvetica,sans-serif;color:var(--ink);background:var(--ground);font-size:15px;line-height:1.45}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #2F7DE1;outline-offset:2px}
+
+/* ---------- wireframe chrome (not part of the design) ---------- */
+.chrome{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.chrome h1{font-size:14px;margin:0;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;font-size:13px}
+.tabs button[aria-current="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.toggles{display:flex;gap:8px;margin-left:auto;align-items:center;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:5px 10px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+.stage{padding:24px 16px 80px}
+.frame{margin:0 auto;max-width:1120px;background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.03);position:relative}
+.frame.m{max-width:390px}
+.screen[hidden]{display:none!important}
+.urlbar{font:12px/1 ui-monospace,Menlo,monospace;color:var(--muted);background:var(--wire);padding:8px 12px;border-bottom:1px solid var(--line)}
+
+/* ---------- annotation notes ---------- */
+.note{background:var(--note);border:1px dashed var(--noteline);color:#4A3F0A;font-size:13px;line-height:1.4;padding:8px 10px;border-radius:4px;margin:10px 24px;max-width:70ch}
+.note b{color:#3A3000}
+body.notes-off .note{display:none}
+
+/* ---------- site pieces ---------- */
+.site-nav{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:12px 24px;font-size:13px}
+.logo{font-weight:900;font-size:18px;letter-spacing:.01em}
+.logo sup{color:var(--lime)}
+.nav-items{display:flex;gap:14px;flex-wrap:wrap;opacity:.9}
+.nav-items .on{border-bottom:2px solid var(--lime);padding-bottom:2px}
+.nav-cta{margin-left:auto}
+.avatar{width:28px;height:28px;border-radius:50%;background:#2A3A46;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+.frame.m .nav-items{display:none}
+
+.btn{display:inline-block;border:0;border-radius:8px;padding:12px 20px;font-weight:700;text-decoration:none;text-align:center}
+.btn-lime{background:var(--lime);color:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-ghost{background:transparent;border:1px solid currentColor}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:6px}
+.fine{font-size:12.5px;color:var(--muted)}
+.on-navy .fine{color:#C3CED6}
+
+.sec{padding:40px 24px;border-bottom:1px solid var(--wire)}
+.sec h2{font-size:28px;line-height:1.15;margin:0 0 14px;font-weight:900;text-wrap:balance}
+.sec h3{font-size:18px;margin:0 0 6px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+.on-navy{background:var(--navy);color:#fff}
+.on-navy .eyebrow{color:var(--lime)}
+.lede{font-size:17px;max-width:52ch;margin:0 0 18px}
+.frame.m .sec{padding:28px 18px}
+.frame.m .sec h2{font-size:24px}
+
+.img{background:var(--wire);border:1px solid var(--wire2);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12.5px;padding:10px;position:relative;min-height:120px;
+  background-image:linear-gradient(to top right,transparent calc(50% - .5px),var(--wire2) 50%,transparent calc(50% + .5px)),linear-gradient(to bottom right,transparent calc(50% - .5px),var(--wire2) 50%,transparent calc(50% + .5px))}
+.img span{background:var(--wire);padding:4px 6px;max-width:26ch}
+.phone{width:230px;height:430px;border-radius:30px;border:8px solid #2A3A46;margin:0 auto}
+
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.frame.m .hero{grid-template-columns:1fr}
+.hero h2{font-size:42px}
+.frame.m .hero h2{font-size:30px}
+.ab{font-size:12px;color:var(--lime);margin:-6px 0 12px}
+
+/* carousel */
+.carousel{display:flex;align-items:center;gap:8px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px;flex:1;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 calc(50% - 8px);scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.slide .img{min-height:190px;margin-bottom:12px;border-radius:8px}
+.slide h3{margin:0 0 6px;font-size:18px}
+.slide p{margin:0;color:#33424D}
+.frame.m .slide{flex:0 0 100%}
+.cbtn{border:1px solid var(--line);background:#fff;border-radius:50%;width:38px;height:38px;font-size:22px;line-height:1;color:var(--navy);flex:0 0 auto}
+.cbtn:disabled{opacity:.3;cursor:default}
+.frame.m .cbtn{display:none}
+.dots{display:flex;gap:6px;justify-content:center;margin:14px 0 18px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:var(--wire2);padding:0}
+.dots button[aria-current="true"]{background:var(--navy);width:20px;border-radius:4px}
+.center{text-align:center}
+.sec.center{text-align:center}
+.sec.center .plans{margin-left:auto;margin-right:auto}
+.sec.center .plan{align-items:center;text-align:center}
+.sec.center .plan .tag{align-self:center}
+.sec.center .plan .btn{width:100%}
+
+/* compact comparison for phones */
+.cmp-list{display:none}
+.frame.m .cmp-list{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.frame.m .tbl-wrap{display:none}
+.cmp-head,.cmp-row{display:grid;grid-template-columns:1.25fr .7fr 1fr;gap:6px;padding:9px 10px;align-items:center;font-size:13px}
+.cmp-head{background:var(--navy);color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.cmp-head .p{color:var(--lime)}
+.cmp-row{border-top:1px solid var(--line)}
+.cmp-row b{font-weight:500}
+.cmp-row span{color:var(--muted)}
+.cmp-row .p{color:var(--ink);font-weight:500;background:var(--prem);border-radius:5px;padding:3px 6px}
+
+.staffbox{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--ground)}
+.events{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.events label{border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:13.5px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.events input{accent-color:var(--navy)}
+.frame.m .events{grid-template-columns:1fr}
+
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards3 .card{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cards3 .card .img{min-height:110px;border:0;border-bottom:1px solid var(--wire2)}
+.cards3 .card p{margin:0;padding:12px 14px}
+.cards3 .card b{display:block;margin-bottom:2px}
+.frame.m .cards3{grid-template-columns:1fr}
+
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:18px 0}
+.feat:nth-of-type(even) .img{order:2}
+.feat .img{min-height:220px}
+.frame.m .feat{grid-template-columns:1fr}
+.frame.m .feat .img{order:0!important;min-height:170px}
+
+.tbl-wrap{overflow-x:auto}
+table.compare{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+.compare th,.compare td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.compare thead th{position:sticky;top:0;background:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.compare .p{background:var(--prem);font-weight:500}
+.compare thead .p{background:var(--lime)}
+
+.billing{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:18px}
+.billing button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font-weight:500}
+.billing button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+.plan{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.plan.best{border:2px solid var(--navy)}
+.plan .tag{align-self:flex-start;background:var(--lime);color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.plan .price{font-size:30px;font-weight:900}
+.plan .price small{font-size:14px;font-weight:500;color:var(--muted)}
+.plan .btn{margin-top:auto}
+.frame.m .plans{grid-template-columns:1fr}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps div{border-top:3px solid var(--navy);padding-top:10px}
+.steps div::before{counter-increment:s;content:counter(s);font-weight:900;font-size:22px;color:var(--navy);display:block}
+.frame.m .steps{grid-template-columns:1fr}
+
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:500;cursor:pointer}
+details p{margin:8px 0 0;color:#33424D;max-width:70ch}
+.confirm{background:#FDE7E7;color:#8A1C1C;font-size:12px;padding:1px 5px;border-radius:3px;font-weight:700}
+
+.sticky-bar{display:none}
+.frame.m .sticky-bar{display:flex;position:sticky;bottom:0;background:var(--navy);color:#fff;padding:10px 14px;gap:10px;align-items:center;justify-content:space-between;font-size:13px;z-index:5}
+
+/* ---------- paywall ---------- */
+.players-bg{padding:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;filter:blur(1.5px);opacity:.55}
+.players-bg .img{min-height:170px}
+.frame.m .players-bg{grid-template-columns:1fr 1fr}
+.overlay{position:absolute;inset:36px 0 0 0;background:rgba(19,40,55,.35);display:grid;place-items:center;padding:16px}
+.modal{background:#fff;border-radius:14px;max-width:720px;width:100%;display:grid;grid-template-columns:1fr 1.2fr;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.modal .img{min-height:260px;border:0}
+.modal .body{padding:26px}
+.modal h2{font-size:24px;font-weight:900;margin:0 0 10px;line-height:1.15}
+.frame.m .modal{grid-template-columns:1fr}
+.frame.m .modal .img{min-height:140px}
+.variant{display:flex;gap:6px;margin:10px 24px}
+
+/* ---------- flow pages ---------- */
+.flow-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;padding:32px 24px;align-items:start}
+.frame.m .flow-wrap{grid-template-columns:1fr}
+.progress{display:flex;gap:6px;margin-bottom:18px;font-size:12.5px}
+.progress span{flex:1;border-top:4px solid var(--wire2);padding-top:6px;color:var(--muted)}
+.progress span.done{border-color:var(--navy);color:var(--ink)}
+.progress span.now{border-color:var(--lime);color:var(--ink);font-weight:700}
+.field{display:block;margin:0 0 12px}
+.field span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.input{border:1px solid var(--line);border-radius:8px;padding:11px 12px;background:#fff;color:#9AA5AD;font-size:14px}
+.roles{display:grid;gap:8px;margin-bottom:16px}
+.roles label{border:1px solid var(--line);border-radius:8px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:500;cursor:pointer}
+.roles input{accent-color:var(--navy)}
+.summary{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--ground)}
+.summary .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.summary .row:last-of-type{border-bottom:0}
+.linkish{background:none;border:0;padding:0;color:var(--navy);text-decoration:underline;font-size:13px}
+
+.stripe{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.stripe .left{background:#F7F8FA;padding:36px;border-right:1px solid var(--line)}
+.stripe .right{padding:36px}
+.stripe .big{font-size:34px;font-weight:700;margin:6px 0}
+.frame.m .stripe{grid-template-columns:1fr}
+.frame.m .stripe .left{border-right:0;border-bottom:1px solid var(--line)}
+.stripe-tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#635BFF;color:#fff;padding:3px 7px;border-radius:4px;margin-bottom:12px}
+.custom{background:#FFF;border:1px solid var(--line);border-left:4px solid var(--lime);padding:10px 12px;font-size:13.5px;margin:14px 0}
+
+.results{border:1px solid var(--line);border-radius:10px;margin-top:12px}
+.results div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.results div:last-child{border-bottom:0}
+
+.app{display:grid;grid-template-columns:200px 1fr;min-height:640px}
+.app aside{background:var(--ground);border-right:1px solid var(--line);padding:18px;font-size:13.5px;display:flex;flex-direction:column;gap:10px;color:var(--muted)}
+.app aside .on{color:var(--ink);font-weight:700}
+.app main{padding:28px}
+.frame.m .app{grid-template-columns:1fr}
+.frame.m .app aside{display:none}
+.box{border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
+.box h4{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.box .in{padding:16px}
+.unlock{margin:0;padding-left:18px}
+.unlock li{margin:4px 0}
+.radio{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.radio input{accent-color:var(--navy);margin-top:4px}
+
+/* ---------- flow map ---------- */
+.map{padding:28px 24px}
+.map h2{font-size:26px;margin:0 0 4px;font-weight:900}
+.lane{margin:22px 0}
+.lane-title{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.node{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-width:130px;max-width:200px;font-size:13.5px;text-align:left}
+.node small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+button.node:hover{border-color:var(--navy);box-shadow:0 0 0 2px var(--lime)}
+.node.entry{background:var(--ground)}
+.node.key{border:2px solid var(--navy)}
+.node.money{background:var(--prem)}
+.arrow{display:grid;place-items:center;width:28px;color:var(--muted);font-size:18px}
+.entries{display:flex;flex-direction:column;gap:6px;margin-right:4px}
+.entries .node{min-width:190px}
+.frame.m .chain{flex-direction:column}
+.frame.m .arrow{width:auto;height:22px;transform:rotate(90deg)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);vertical-align:-2px;margin-right:4px;border-radius:3px}
+
+@media (prefers-reduced-motion:no-preference){ .tabs button,.node{transition:background .15s, box-shadow .15s} }
+</style>
+</head>
+<body>
+
+<div class="chrome" role="navigation" aria-label="Wireframe screens">
+  <h1>AIM+ Premium · Wireframes</h1>
+  <div class="tabs" id="tabs">
+    <button data-go="flow">Flow map</button>
+    <button data-go="premium">Premium page</button>
+    <button data-go="signup">1 · Create account</button>
+    <button data-go="payment">2 · Payment</button>
+    <button data-go="welcome">3 · Find your player</button>
+    <button data-go="upgrade">Upgrade (signed in)</button>
+  </div>
+  <div class="toggles">
+    <div class="seg" aria-label="Screen size">
+      <button id="vDesk" aria-pressed="true">Desktop</button>
+      <button id="vMob" aria-pressed="false">Mobile</button>
+    </div>
+  </div>
+</div>
+
+<div class="stage">
+<div class="frame" id="frame">
+
+<!-- ======================= FLOW MAP ======================= -->
+<section class="screen" data-screen="flow">
+  <div class="urlbar">Overview: how people reach Premium</div>
+  <div class="map">
+    <h2>How people get to Premium</h2>
+    <p class="fine" style="margin:0">Click any box to open that screen.</p>
+    <div class="legend"><span><i style="background:var(--ground)"></i>Where the click starts</span><span><i style="border:2px solid var(--navy)"></i>New page</span><span><i style="background:var(--prem)"></i>Card entered, $0 today</span></div>
+
+    <div class="lane">
+      <div class="lane-title">New visitors (not signed in)</div>
+      <div class="chain">
+        <div class="entries">
+          <div class="node entry">Ads, emails, social posts</div>
+          <div class="node entry">"Try Premium" button in the site header</div>
+          <div class="node entry">"Premium" in the menu (replaces "Access Options")</div>
+          <div class="node entry">Clicking a locked player, video or leaderboard<small>The pop-up we have today, unchanged</small></div>
+        </div>
+        <div class="arrow">→</div>
+        <button class="node key" data-go="premium">Premium page<small>New · proposed URL /subscribe</small></button>
+        <div class="arrow">→</div>
+        <button class="node" data-go="signup">1 · Create account<small>Replaces "Create a Free Account"</small></button>
+        <div class="arrow">→</div>
+        <button class="node money" data-go="payment">2 · Payment<small>Card on file, $0 due today</small></button>
+        <div class="arrow">→</div>
+        <button class="node" data-go="welcome">3 · Find your player<small>Ends on their profile</small></button>
+      </div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-title">Signed in, no Premium yet</div>
+      <div class="chain">
+        <div class="entries">
+          <div class="node entry">Clicks anything locked, or any Premium button</div>
+        </div>
+        <div class="arrow">→</div>
+        <button class="node key" data-go="upgrade">Upgrade page<small>Existing page, rewritten</small></button>
+        <div class="arrow">→</div>
+        <button class="node money" data-go="payment">Payment<small>$0 today</small></button>
+        <div class="arrow">→</div>
+        <div class="node">Back to what they clicked, now unlocked</div>
+      </div>
+    </div>
+
+    <div class="lane">
+      <div class="lane-title">During the free month</div>
+      <div class="chain">
+        <div class="node">Day 0<small>Welcome email</small></div>
+        <div class="arrow">→</div>
+        <div class="node">Day 23<small>Reminder email: plan starts in 7 days</small></div>
+        <div class="arrow">→</div>
+        <div class="node money">Day 30<small>First charge: $99.99/yr or $9.99/mo</small></div>
+        <div class="arrow">or</div>
+        <div class="node">Cancels before day 30<small>No charge. Account goes back to Basic.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PREMIUM PAGE ======================= -->
+<section class="screen" data-screen="premium" hidden>
+  <div class="urlbar">aimplussports.com/subscribe <span style="opacity:.7">(proposed; the page is new)</span></div>
+  <div class="site-nav">
+    <span class="logo">AIM<sup>+</sup></span>
+    <span class="nav-items"><span>About</span><span>Events</span><span>AIM+ TV</span><span>Stats</span><span>Players</span><span>Teams</span><span>AIM Rankings</span><span>News</span><span class="on">Premium</span></span>
+    <button class="btn btn-lime btn-sm nav-cta" data-go="signup">Try Premium</button>
+  </div>
+
+  <!-- 1 Hero -->
+  <div class="sec on-navy">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">AIM+ Premium</div>
+        <h2>Put the camera down. We've got the season.</h2>
+        <div class="ab">Test headline B: "Their whole season, filmed, clipped and counted."</div>
+        <p class="lede">AIM+ films the events your player already plays, then turns every match into highlights, stats and rankings automatically. Try Premium free for 30 days.</p>
+        <button class="btn btn-lime" data-go="signup">Start Your Free Month</button>
+        <p class="fine" style="margin-top:10px">Then $99.99/year or $9.99/month. Cancel before day 30 and you won't be charged.<br>Already have an account? <u>Log in</u></p>
+      </div>
+      <div class="img phone"><span>Real phone screenshot: a player profile playing a highlight</span></div>
+    </div>
+  </div>
+
+  <!-- 2 Problem -->
+  <div class="sec">
+    <h2>Club season is a lot to keep up with.</h2>
+    <div class="cards3">
+      <div class="card"><div class="img"><span>Event photo: parent filming on a phone</span></div><p><b>The camera</b>You spend the match filming through your phone instead of watching it.</p></div>
+      <div class="card"><div class="img"><span>Event photo: scrubbing through footage</span></div><p><b>The clips</b>Hours of scrubbing footage to find the good plays, if it happens at all.</p></div>
+      <div class="card"><div class="img"><span>Event photo: coach and player talking</span></div><p><b>The numbers</b>A coach asks for stats and nobody kept them.</p></div>
+    </div>
+    <p style="margin:16px 0 0;font-weight:500">AIM+ handles all three, so you can just watch the match.</p>
+  </div>
+
+  <!-- 3 Features carousel -->
+  <div class="sec">
+    <h2>Everything from every match, in one place.</h2>
+    <div class="carousel">
+      <button class="cbtn prev" id="cPrev" aria-label="Previous">‹</button>
+      <div class="track" id="cTrack" tabindex="0" aria-label="Premium features">
+        <div class="slide">
+          <div class="img"><span>Screenshot: full-game video player</span></div>
+          <h3>Every match we capture, start to finish.</h3>
+          <p>Watch full games from every AIM+ event your player plays. Rewatch the big rally, study the other side of the net, or send the film to a coach.</p>
+        </div>
+        <div class="slide">
+          <div class="img"><span>Screenshot: highlight clip with its stat label</span></div>
+          <h3>Every highlight, clipped for you.</h3>
+          <p>Every kill, ace, dig and block becomes a clip, tied to the stat it came from. No scrubbing, no editing.</p>
+        </div>
+        <div class="slide">
+          <div class="img"><span>Screenshot: full leaderboard or box score</span></div>
+          <h3>Full stats, box scores and rankings.</h3>
+          <p>See every stat from every match, full leaderboards for your division, and any player or team on AIM+. Check out an opponent before you play them.</p>
+        </div>
+        <div class="slide">
+          <div class="img"><span>Screenshot: profile showing past seasons</span></div>
+          <h3>Their whole club career in one profile.</h3>
+          <p>Past seasons stay on the profile and it updates after every event. Share it with a coach in one link.</p>
+        </div>
+        <div class="slide">
+          <div class="img"><span>Screenshot: ad-free profile view</span></div>
+          <h3>No ads, ever.</h3>
+          <p>Premium takes the ads out, so it's just your player's season.</p>
+        </div>
+      </div>
+      <button class="cbtn next" id="cNext" aria-label="Next">›</button>
+    </div>
+    <div class="dots" id="cDots"></div>
+    <div class="center"><button class="btn btn-navy" data-go="signup">Upgrade to Premium</button></div>
+  </div>
+
+  <!-- 4 Compare -->
+  <div class="sec">
+    <h2>What changes with Premium</h2>
+    <div class="cmp-list">
+      <div class="cmp-head"><span></span><span>Basic</span><span class="p">Premium</span></div>
+      <div class="cmp-row"><b>Player profile</b><span>Theirs only</span><span class="p">Full, shareable</span></div>
+      <div class="cmp-row"><b>Full-game film</b><span>1 game</span><span class="p">Every match</span></div>
+      <div class="cmp-row"><b>Highlights</b><span>1 preview</span><span class="p">Every clip</span></div>
+      <div class="cmp-row"><b>Stats and box scores</b><span>1 preview</span><span class="p">Full season</span></div>
+      <div class="cmp-row"><b>Leaderboards</b><span>Top 10</span><span class="p">All, every division</span></div>
+      <div class="cmp-row"><b>Other players and teams</b><span>1</span><span class="p">Everyone</span></div>
+      <div class="cmp-row"><b>Past seasons</b><span>None</span><span class="p">Included</span></div>
+      <div class="cmp-row"><b>Ad-free</b><span>None</span><span class="p">Included</span></div>
+      <div class="cmp-row"><b>News and coverage</b><span>Included</span><span class="p">Included</span></div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="compare">
+        <thead><tr><th>What you get</th><th>Basic</th><th class="p">Premium</th></tr></thead>
+        <tbody>
+          <tr><td>Player profile</td><td>Your player's profile</td><td class="p">Full profile, customizable, shareable</td></tr>
+          <tr><td>Full-game film</td><td>1 game</td><td class="p">Every match we capture</td></tr>
+          <tr><td>Highlights</td><td>1 preview</td><td class="p">Every clip, tied to every stat</td></tr>
+          <tr><td>Stats and box scores</td><td>1 preview</td><td class="p">Full season</td></tr>
+          <tr><td>Leaderboards and rankings</td><td>Top 10</td><td class="p">Full leaderboards, every division</td></tr>
+          <tr><td>Other players and teams</td><td>1 per account</td><td class="p">Everyone on AIM+</td></tr>
+          <tr><td>Past seasons</td><td>None</td><td class="p">Included</td></tr>
+          <tr><td>Ad-free</td><td>None</td><td class="p">Included</td></tr>
+          <tr><td>News and event coverage</td><td>Included</td><td class="p">Included</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Basic is what you see without Premium. Your first 30 days of Premium are free.</p>
+  </div>
+
+  <!-- 5 Plans -->
+  <div class="sec center" id="plans">
+    <h2>Pick your plan. Your first month is on us.</h2>
+    <div class="plans">
+      <div class="plan best">
+        <span class="tag">Best value</span>
+        <h3>Annual</h3>
+        <div class="price">$99.99 <small>/year</small></div>
+        <div>Just $8.33 a month. Save $19.89.</div>
+        <div class="fine">30 days free, then billed yearly</div>
+        <button class="btn btn-lime" data-plan="annual" data-go="signup">Start Your Free Month</button>
+      </div>
+      <div class="plan">
+        <span class="tag" style="visibility:hidden">·</span>
+        <h3>Monthly</h3>
+        <div class="price">$9.99 <small>/month</small></div>
+        <div>Flexible. Cancel anytime.</div>
+        <div class="fine">30 days free, then billed monthly</div>
+        <button class="btn btn-navy" data-plan="monthly" data-go="signup">Start Your Free Month</button>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:14px">One subscription covers one player. The parent and the player can both log in. Cancel anytime in account settings.</p>
+    <p style="margin:14px 0 0">Coaching a team or running a club? Team Packages start at $999 per team. <u>See Team Packages</u></p>
+  </div>
+
+  <!-- 6 FAQ -->
+  <div class="sec">
+    <h2>Questions</h2>
+    <details open><summary>When will I be charged?</summary><p>Not for 30 days. On day 30 your plan starts at $99.99/year or $9.99/month, whichever you picked. We'll email you 7 days before.</p></details>
+    <details><summary>How do I cancel?</summary><p>Anytime in account settings. Cancel during your free month and you won't pay anything. Your account goes back to Basic.</p></details>
+    <details><summary>Does one subscription cover my family?</summary><p>One subscription covers one player, and the parent and player can both log in. <span class="confirm">CONFIRM</span> Premium lets you watch any player on AIM+, including a sibling. A sibling who wants their own login and full profile needs their own subscription.</p></details>
+    <details><summary>Which events does AIM+ cover?</summary><p>AIM+ films matches at AIM+-powered events, including <span class="confirm">CONFIRM LIST</span> SoCal Cup League, JVA and Nike Circuit. Film, highlights and stats are only available for matches we capture.</p></details>
+    <details><summary>When does my player's content show up?</summary><p>Usually within a few days after each AIM+ event.</p></details>
+    <details><summary>Does my player need to do anything?</summary><p>Wear the same jersey number all season. That's how we track them from match to match.</p></details>
+    <details><summary>Is live streaming included?</summary><p>No. Watching live is a separate AIM+ TV Weekend Pass, starting at $29.99.</p></details>
+    <details><summary>I already have a Basic account. Can I get the free month?</summary><p>Yes. Log in and start your free month from your profile. <span class="confirm">CONFIRM</span> eligibility for past subscribers.</p></details>
+    <details><summary>What happens to the profile if I cancel?</summary><p>It stays. You'll go back to seeing Basic.</p></details>
+    <details><summary>We're a club. How do we get the whole team on?</summary><p>Team Packages start at $999 per team, with club branding and coach seats included. Email info@aimplussports.com.</p></details>
+  </div>
+
+  <!-- 9 Closer -->
+  <div class="sec on-navy" style="text-align:center">
+    <h2>This season, just watch.</h2>
+    <p class="lede" style="margin:0 auto 18px">Start your free month and let AIM+ handle the film, the clips and the stats.</p>
+    <button class="btn btn-lime" data-go="signup">Start Your Free Month</button>
+    <p class="fine" style="margin-top:10px">30 days free, then $99.99/year or $9.99/month. Cancel anytime in account settings. <u>Terms of Use</u> · <u>Privacy Policy</u></p>
+  </div>
+
+  <div class="sticky-bar"><span>Your first month is free</span><button class="btn btn-lime btn-sm" data-go="signup">Start Free Month</button></div>
+</section>
+
+<!-- ======================= SIGNUP ======================= -->
+<section class="screen" data-screen="signup" hidden>
+  <div class="urlbar">aimplussports.com/register?plan=<span class="planKey">annual</span></div>
+  <div class="site-nav"><span class="logo">AIM<sup>+</sup></span></div>
+  <div class="flow-wrap">
+    <div>
+      <div class="progress"><span class="now">1 · Account</span><span>2 · Payment</span><span>3 · Find your player</span></div>
+      <h2 style="font-size:32px;font-weight:900;margin:0 0 4px">Create your AIM+ account</h2>
+      <p style="margin:0 0 18px;color:var(--muted)">Next, you'll start your free month.</p>
+      <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">Who are you?</p>
+      <div class="roles">
+        <label>Parent / Guardian <input type="radio" name="role" value="family" checked></label>
+        <label>Player <input type="radio" name="role" value="family"></label>
+        <label>Coach <input type="radio" name="role" value="staff"></label>
+        <label>Director <input type="radio" name="role" value="staff"></label>
+      </div>
+
+      <div id="familyPath">
+        <label class="field"><span>Email</span><div class="input">you@example.com</div></label>
+        <label class="field"><span>Password</span><div class="input">••••••••</div></label>
+
+        <p style="margin:18px 0 6px;font-size:13px;color:var(--muted)">Which events is your player playing this season? Pick all that apply.</p>
+        <div class="events">
+          <label><input type="checkbox" checked> SoCal Cup League</label>
+          <label><input type="checkbox"> Marquee Event Series</label>
+          <label><input type="checkbox"> JVA events</label>
+          <label><input type="checkbox"> Nike Circuit events</label>
+          <label><input type="checkbox"> College ID Clinics</label>
+          <label><input type="checkbox"> Not sure yet</label>
+        </div>
+        <label class="field"><span>Club or team (optional)</span><div class="input">Start typing your club…</div></label>
+
+        <button class="btn btn-lime" data-go="payment" style="width:100%">Continue</button>
+        <p class="fine" style="text-align:center">Already have an account? <u>Log in</u></p>
+      </div>
+
+      <div id="staffPath" hidden>
+        <div class="staffbox">
+          <h3 style="margin:0 0 4px;font-size:18px">Let's get your club set up.</h3>
+          <p style="margin:0 0 14px">Coaches and directors get set up through a Team Package, with club branding and coach seats included. Leave your details and our team will be in touch.</p>
+          <label class="field"><span>Name</span><div class="input">First and last name</div></label>
+          <label class="field"><span>Email</span><div class="input">you@yourclub.com</div></label>
+          <label class="field"><span>Club (optional)</span><div class="input">Your club name</div></label>
+          <button class="btn btn-lime" id="staffSend" style="width:100%">Send My Details</button>
+          <p class="fine">This goes straight to info@aimplussports.com. We usually reply within one business day.</p>
+          <p class="fine" id="staffSent" hidden style="color:#2C6E2F;font-weight:700">Thanks. Your details are on their way to our team.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="summary" id="planSummary">
+      <div class="eyebrow">Your plan</div>
+      <div class="row"><span>AIM+ Premium</span><b class="planName">Annual</b></div>
+      <div class="row"><span>Today</span><b>$0.00</b></div>
+      <div class="row"><span>From <span class="endDate"></span></span><b class="planPrice">$99.99/year</b></div>
+      <button class="linkish" id="swapPlan">Switch to <span class="otherPlan">monthly</span></button>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================= PAYMENT ======================= -->
+<section class="screen" data-screen="payment" hidden>
+  <div class="urlbar">checkout.stripe.com/… (Stripe's hosted payment page)</div>
+  <div class="stripe">
+    <div class="left">
+      <span class="stripe-tag">Stripe checkout</span>
+      <div style="color:var(--muted)">Try AIM+ Premium, <span class="planName">Annual</span></div>
+      <div class="big">30 days free</div>
+      <div>Then <b class="planPrice">$99.99/year</b> starting <b class="endDate"></b></div>
+      <div class="summary" style="margin-top:22px;background:#fff">
+        <div class="row"><span>AIM+ Premium, <span class="planName">Annual</span></span><span>30 days free</span></div>
+        <div class="row"><span>Total after trial</span><span class="planPrice">$99.99/year</span></div>
+        <div class="row"><b>Total due today</b><b>$0.00</b></div>
+      </div>
+    </div>
+    <div class="right">
+      <label class="field"><span>Email</span><div class="input">you@example.com</div></label>
+      <label class="field"><span>Card information</span><div class="input">1234 1234 1234 1234 · MM / YY · CVC</div></label>
+      <label class="field"><span>Name on card</span><div class="input">Full name</div></label>
+      <div class="custom">You won't be charged until <b class="endDate"></b>. We'll email you 7 days before. Cancel anytime in account settings.</div>
+      <button class="btn btn-navy" data-go="welcome" style="width:100%">Start trial</button>
+      <p class="fine">By starting your trial, you agree to the automatic renewal terms, our <u>Terms of Use</u> and <u>Privacy Policy</u>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WELCOME ======================= -->
+<section class="screen" data-screen="welcome" hidden>
+  <div class="urlbar">aimplussports.com/welcome</div>
+  <div class="site-nav"><span class="logo">AIM<sup>+</sup></span><span class="nav-items"><span>Stats</span><span>Players</span><span>Teams</span><span>News</span></span><button class="btn btn-lime btn-sm nav-cta" data-go="upgrade">Upgrade to Premium</button><span class="avatar">JR</span></div>
+  <div class="flow-wrap" style="grid-template-columns:1fr">
+    <div style="max-width:640px">
+      <div class="progress"><span class="done">1 · Account</span><span class="done">2 · Payment</span><span class="now">3 · Find your player</span></div>
+      <h2 style="font-size:34px;font-weight:900;margin:0 0 6px">Your free month has started.</h2>
+      <p style="margin:0 0 18px">Premium is on until <b class="endDate"></b>. Let's find your player.</p>
+      <label class="field"><span>Search your player's name</span><div class="input" style="color:var(--ink)">Jordan</div></label>
+      <div class="results">
+        <div><span><b>Jordan R.</b> · 16U · Sample Club 16 Black</span><button class="btn btn-lime btn-sm">This is my player</button></div>
+        <div><span><b>Jordan T.</b> · 14U · Sample Club 14 Blue</span><button class="btn btn-ghost btn-sm">This is my player</button></div>
+        <div><span><b>Jordan M.</b> · 18U · Sample Club 18 Gold</span><button class="btn btn-ghost btn-sm">This is my player</button></div>
+      </div>
+      <p class="fine" style="margin-top:14px">We'll email you on <span class="remindDate"></span> before your plan starts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= UPGRADE (SIGNED IN) ======================= -->
+<section class="screen" data-screen="upgrade" hidden>
+  <div class="urlbar">aimplussports.com/profile/subscription?upgrade=true</div>
+  <div class="site-nav"><span class="logo">AIM<sup>+</sup></span><span class="nav-items"><span>Stats</span><span>Players</span><span>Teams</span><span>News</span></span><button class="btn btn-lime btn-sm nav-cta" data-go="upgrade">Upgrade to Premium</button><span class="avatar">JR</span></div>
+  <div class="app">
+    <aside><span>Profile</span><span>My players</span><span class="on">Subscription</span><span>Settings</span></aside>
+    <main>
+      <h2 style="font-size:30px;font-weight:900;margin:0 0 4px">Unlock Jordan's full season</h2>
+      <p style="margin:0 0 6px">Try Premium free for 30 days: full-game film, every highlight, full stats and rankings.</p>
+      <p class="fine" style="margin:0 0 18px">Jordan has 14 games and 212 highlights on AIM+. <span style="opacity:.7">(sample numbers; only show when above zero)</span></p>
+
+      <div class="box"><h4>Your plan: Basic</h4><div class="in">You're seeing 1 game, 1 highlight preview and the top 10 of each leaderboard.</div></div>
+
+      <div class="box"><h4>What changes with Premium</h4><div class="in">
+        <div class="cmp-list">
+          <div class="cmp-head"><span></span><span>Basic</span><span class="p">Premium</span></div>
+          <div class="cmp-row"><b>Player profile</b><span>Theirs only</span><span class="p">Full, shareable</span></div>
+          <div class="cmp-row"><b>Full-game film</b><span>1 game</span><span class="p">Every match</span></div>
+          <div class="cmp-row"><b>Highlights</b><span>1 preview</span><span class="p">Every clip</span></div>
+          <div class="cmp-row"><b>Stats and box scores</b><span>1 preview</span><span class="p">Full season</span></div>
+          <div class="cmp-row"><b>Leaderboards</b><span>Top 10</span><span class="p">All, every division</span></div>
+          <div class="cmp-row"><b>Other players and teams</b><span>1</span><span class="p">Everyone</span></div>
+          <div class="cmp-row"><b>Past seasons</b><span>None</span><span class="p">Included</span></div>
+          <div class="cmp-row"><b>Ad-free</b><span>None</span><span class="p">Included</span></div>
+          <div class="cmp-row"><b>News and coverage</b><span>Included</span><span class="p">Included</span></div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="compare">
+            <thead><tr><th>What you get</th><th>Basic, your plan</th><th class="p">Premium</th></tr></thead>
+            <tbody>
+              <tr><td>Player profile</td><td>Your player's profile</td><td class="p">Full profile, customizable, shareable</td></tr>
+              <tr><td>Full-game film</td><td>1 game</td><td class="p">Every match we capture</td></tr>
+              <tr><td>Highlights</td><td>1 preview</td><td class="p">Every clip, tied to every stat</td></tr>
+              <tr><td>Stats and box scores</td><td>1 preview</td><td class="p">Full season</td></tr>
+              <tr><td>Leaderboards and rankings</td><td>Top 10</td><td class="p">Full leaderboards, every division</td></tr>
+              <tr><td>Other players and teams</td><td>1 per account</td><td class="p">Everyone on AIM+</td></tr>
+              <tr><td>Past seasons</td><td>None</td><td class="p">Included</td></tr>
+              <tr><td>Ad-free</td><td>None</td><td class="p">Included</td></tr>
+              <tr><td>News and event coverage</td><td>Included</td><td class="p">Included</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div></div>
+
+      <div class="box"><h4>Choose billing</h4><div class="in">
+        <label class="radio"><input type="radio" name="bill" value="annual" checked><span><b>Annual: $99.99/year</b><br><span class="fine">$8.33/mo, save $19.89</span></span></label>
+        <label class="radio"><input type="radio" name="bill" value="monthly"><span><b>Monthly: $9.99/month</b></span></label>
+        <p class="fine" style="margin:12px 0">You won't be charged today. When your 30-day free trial ends on <b class="endDate"></b>, your card will be charged <b class="chargeLine">$99.99 every year</b> until you cancel. You can cancel anytime in account settings. You'll add your card on a secure checkout page. By continuing, you agree to the automatic renewal terms, our <u>Terms of Use</u> and <u>Privacy Policy</u>.</p>
+        <button class="btn btn-lime" data-go="payment">Start My Free Month</button>
+      </div></div>
+    </main>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script>
+(function(){
+  var state = { plan: 'annual' };
+  var PLANS = {
+    annual: { name: 'Annual', price: '$99.99/year', charge: '$99.99 every year', other: 'monthly' },
+    monthly:{ name: 'Monthly', price: '$9.99/month', charge: '$9.99 every month', other: 'annual' }
+  };
+  function fmt(d){ return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }
+  var today = new Date();
+  var end = new Date(today); end.setDate(end.getDate()+30);
+  var remind = new Date(end); remind.setDate(remind.getDate()-7);
+
+  function paint(){
+    var p = PLANS[state.plan];
+    document.querySelectorAll('.planName').forEach(function(e){ e.textContent = p.name; });
+    document.querySelectorAll('.planPrice').forEach(function(e){ e.textContent = p.price; });
+    document.querySelectorAll('.planKey').forEach(function(e){ e.textContent = state.plan; });
+    document.querySelectorAll('.otherPlan').forEach(function(e){ e.textContent = p.other; });
+    document.querySelectorAll('.chargeLine').forEach(function(e){ e.textContent = p.charge; });
+    document.querySelectorAll('.endDate').forEach(function(e){ e.textContent = fmt(end); });
+    document.querySelectorAll('.remindDate').forEach(function(e){ e.textContent = fmt(remind); });
+    document.querySelectorAll('input[name="bill"]').forEach(function(r){ r.checked = (r.value === state.plan); });
+  }
+
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+  function show(id){
+    if (!screens.some(function(s){ return s.dataset.screen === id; })) id = 'flow';
+    screens.forEach(function(s){ s.hidden = s.dataset.screen !== id; });
+    document.querySelectorAll('#tabs button').forEach(function(b){ b.setAttribute('aria-current', b.dataset.go === id ? 'true' : 'false'); });
+    if (location.hash !== '#'+id) history.replaceState(null,'','#'+id);
+    window.scrollTo(0,0);
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-go]');
+    if (!t) return;
+    if (t.dataset.plan) { state.plan = t.dataset.plan; paint(); }
+    show(t.dataset.go);
+  });
+  window.addEventListener('hashchange', function(){ show(location.hash.slice(1)); });
+
+  document.getElementById('swapPlan').addEventListener('click', function(){ state.plan = PLANS[state.plan].other; paint(); });
+
+  // role branching: parents and players sign up, coaches and directors send their details
+  var familyPath = document.getElementById('familyPath');
+  var staffPath = document.getElementById('staffPath');
+  var planSummary = document.getElementById('planSummary');
+  var progress = document.querySelector('[data-screen="signup"] .progress');
+  document.querySelectorAll('input[name="role"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      var staff = r.value === 'staff';
+      familyPath.hidden = staff;
+      staffPath.hidden = !staff;
+      planSummary.hidden = staff;
+      progress.hidden = staff;
+      document.getElementById('staffSent').hidden = true;
+    });
+  });
+  document.getElementById('staffSend').addEventListener('click', function(){
+    document.getElementById('staffSent').hidden = false;
+  });
+  document.querySelectorAll('input[name="bill"]').forEach(function(r){ r.addEventListener('change', function(){ state.plan = r.value; paint(); }); });
+
+  // features carousel
+  var track = document.getElementById('cTrack');
+  var dots = document.getElementById('cDots');
+  var slides = track ? Array.prototype.slice.call(track.children) : [];
+  function slideStep(){ return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
+  function current(){ return Math.round(track.scrollLeft / slideStep()); }
+  function goTo(i){ track.scrollTo({ left: i * slideStep(), behavior: 'smooth' }); }
+  slides.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.setAttribute('aria-label', 'Slide ' + (i+1));
+    b.onclick = function(){ hold(); goTo(i); };
+    dots.appendChild(b);
+  });
+  function syncDots(){
+    var i = current(), perView = Math.max(1, Math.round(track.clientWidth / slideStep()));
+    Array.prototype.forEach.call(dots.children, function(b, k){ b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    document.getElementById('cPrev').disabled = i <= 0;
+    document.getElementById('cNext').disabled = i >= slides.length - perView;
+  }
+  // auto-advance, pausing whenever someone is using it
+  var auto = null, paused = false;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function perView(){ return Math.max(1, Math.round(track.clientWidth / slideStep())); }
+  function advance(){
+    if (paused) return;
+    var last = slides.length - perView();
+    goTo(current() >= last ? 0 : current() + 1);
+  }
+  function startAuto(){ if (!reduced && !auto) auto = setInterval(advance, 5000); }
+  function stopAuto(){ clearInterval(auto); auto = null; }
+  function hold(){ paused = true; stopAuto(); }
+  function release(){ paused = false; startAuto(); }
+  ['mouseenter','focusin','touchstart','pointerdown'].forEach(function(ev){ track.addEventListener(ev, hold, { passive: true }); });
+  ['mouseleave','focusout'].forEach(function(ev){ track.addEventListener(ev, release); });
+  document.addEventListener('visibilitychange', function(){ document.hidden ? stopAuto() : startAuto(); });
+
+  document.getElementById('cPrev').onclick = function(){ hold(); goTo(Math.max(0, current() - 1)); };
+  document.getElementById('cNext').onclick = function(){ hold(); goTo(Math.min(slides.length - 1, current() + 1)); };
+  track.addEventListener('scroll', function(){ window.requestAnimationFrame(syncDots); });
+  track.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') { goTo(Math.min(slides.length - 1, current() + 1)); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { goTo(Math.max(0, current() - 1)); e.preventDefault(); }
+  });
+
+  var frame = document.getElementById('frame');
+  function setView(m){ frame.classList.toggle('m', m); document.getElementById('vDesk').setAttribute('aria-pressed', !m); document.getElementById('vMob').setAttribute('aria-pressed', m); track.scrollLeft = 0; syncDots(); }
+  document.getElementById('vDesk').onclick = function(){ setView(false); };
+  document.getElementById('vMob').onclick = function(){ setView(true); };
+
+
+  paint();
+  syncDots();
+  startAuto();
+  show(location.hash.slice(1) || 'flow');
+})();
+</script>
+</body>
+</html>
